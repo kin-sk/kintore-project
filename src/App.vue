@@ -2,11 +2,19 @@
   <v-app>
     <v-app-bar v-if="isAuthenticated" color="background" flat border="b">
       <router-link to="/" class="app-logo ml-4" aria-label="KINTORE ホーム">
-        <span class="app-logo-mark"><v-icon size="16">mdi-dumbbell</v-icon></span>
-        KINTORE
+        <span class="app-logo-mark"
+          ><v-icon size="16">mdi-dumbbell</v-icon></span
+        >
+        KINTOREN
       </router-link>
       <v-spacer />
-      <v-btn icon variant="text" color="medium-emphasis" aria-label="ログアウト" @click="handleLogout">
+      <v-btn
+        icon
+        variant="text"
+        color="medium-emphasis"
+        aria-label="ログアウト"
+        @click="handleLogout"
+      >
         <v-icon>mdi-logout</v-icon>
       </v-btn>
     </v-app-bar>
@@ -15,7 +23,15 @@
       <router-view />
     </v-main>
 
-    <v-bottom-navigation v-if="isAuthenticated" :elevation="0" border="t" bg-color="background" grow color="primary" :height="64">
+    <v-bottom-navigation
+      v-if="isAuthenticated"
+      :elevation="0"
+      border="t"
+      bg-color="background"
+      grow
+      color="primary"
+      :height="64"
+    >
       <v-btn to="/" value="home">
         <v-icon>mdi-calendar</v-icon>
         <span>ホーム</span>
@@ -37,15 +53,15 @@
 </template>
 
 <script setup lang="ts">
-import { useAuth } from '@/composables/useAuth'
-import { useRouter } from 'vue-router'
+import { useAuth } from "@/composables/useAuth";
+import { useRouter } from "vue-router";
 
-const { isAuthenticated, signOut } = useAuth()
-const router = useRouter()
+const { isAuthenticated, signOut } = useAuth();
+const router = useRouter();
 
 async function handleLogout() {
-  await signOut()
-  router.push('/auth')
+  await signOut();
+  router.push("/auth");
 }
 </script>
 
@@ -54,11 +70,11 @@ async function handleLogout() {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
   font-weight: 700;
   font-style: italic;
   font-size: 1.4rem;
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
   color: var(--k-fg);
   text-decoration: none;
 }
